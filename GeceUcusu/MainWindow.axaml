@@ -1,0 +1,5 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GeceUcusu.MainWindow"
+        Title="Gece Uçuşu" Width="880" Height="680">
+</Window>

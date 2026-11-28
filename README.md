@@ -68,7 +68,13 @@ En yüksek skor dosyası:
 
 ## Ekran görüntüleri
 
-_Eklenecek (en az 2 adet)._
+Oyun sırasında:
+
+![Oynanış](docs/oynanis.png)
+
+Engele çarpınca "Oyun Bitti" ekranı:
+
+![Oyun Bitti ekranı](docs/oyun-bitti.png)
 
 ## Bilinen sınırlamalar
 

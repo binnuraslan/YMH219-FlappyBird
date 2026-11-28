@@ -1,5 +1,47 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="GeceUcusu.MainWindow"
-        Title="Gece Uçuşu" Width="880" Height="680">
+        Title="Gece Uçuşu"
+        Width="900" Height="700" MinWidth="700" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Background="#0E1424">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.stat">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="#E6EAF2" />
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10" Margin="16">
+
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="22">
+                <TextBlock Text="Gece Uçuşu" FontSize="20" FontWeight="Bold" Foreground="#F8EF6A"
+                           VerticalAlignment="Center" />
+                <TextBlock x:Name="ScoreText" Classes="stat" />
+                <TextBlock x:Name="LevelText" Classes="stat" />
+                <TextBlock x:Name="SpeedText" Classes="stat" />
+                <TextBlock x:Name="HighScoreText" Classes="stat" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <ComboBox x:Name="DifficultyBox" Width="110" SelectionChanged="DifficultyBox_SelectionChanged" />
+                <Button x:Name="NewGameButton" Content="Yeni Oyun" Click="NewGameButton_Click" />
+                <Button x:Name="PauseButton" Content="Duraklat" Click="PauseButton_Click" />
+            </StackPanel>
+        </Grid>
+
+        <Viewbox Grid.Row="1" Stretch="Uniform">
+            <Border CornerRadius="8" ClipToBounds="True">
+                <Canvas x:Name="GameCanvas" Width="800" Height="500">
+                    <!-- Arka plan, engeller ve oyuncu kodla eklenir. Katman sırası: önce bunlar, sonra aşağıdakiler. -->
+                </Canvas>
+            </Border>
+        </Viewbox>
+
+        <TextBlock Grid.Row="2" x:Name="HintText" Foreground="#9AA6BC" FontSize="13" TextWrapping="Wrap"
+                   Text="Boşluk / Yukarı Ok / W: kanat çırp  ·  P veya Esc: duraklat  ·  Enter veya R: yeni oyun  ·  Fareyle oyun alanına tıklamak da kanat çırpar." />
+    </Grid>
 </Window>
